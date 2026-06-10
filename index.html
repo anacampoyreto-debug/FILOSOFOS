@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Ubertas | Libro de los Filósofos</title>
+  <style>
+    :root{
+      --bg:#120d12;
+      --paper:#f3e3bf;
+      --paper2:#fff4d8;
+      --ink:#312013;
+      --gold:#c99b45;
+      --blue:#315f8f;
+      --blue-dark:#203d5d;
+      --plato:#486ca8;
+      --aristo:#3d7a57;
+      --marx:#9b3434;
+      --niet:#8a6b2f;
+      --shadow:rgba(0,0,0,.36);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top, rgba(154,196,255,.16), transparent 35%),
+        linear-gradient(135deg,#0d0b12,#201229 55%,#0c0809);
+      color:var(--ink);
+      min-height:100vh;
+      padding:28px;
+    }
+
+    .library{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .hero{
+      background:
+        linear-gradient(rgba(10,10,20,.42), rgba(10,10,20,.72)),
+        url("biblioteca-ubertas.jpg");
+      background-size:cover;
+      background-position:center;
+      border:3px solid var(--gold);
+      border-radius:28px;
+      min-height:270px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:35px 20px;
+      box-shadow:0 18px 45px var(--shadow);
+      color:#fff4d6;
+      margin-bottom:26px;
+    }
+
+    .hero-box{
+      background:rgba(12,18,35,.74);
+      border:1px solid rgba(255,226,155,.55);
+      border-radius:22px;
+      padding:28px;
+      backdrop-filter: blur(2px);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(2rem, 5vw, 4.4rem);
+      letter-spacing:.5px;
+      text-shadow:0 3px 10px rgba(0,0,0,.55);
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:clamp(1.1rem,2.5vw,1.6rem);
+      color:#ffe9aa;
+    }
+
+    .intro{
+      background:linear-gradient(180deg,var(--paper2),var(--paper));
+      border:2px solid var(--gold);
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 10px 30px var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .intro h2{
+      margin:0 0 8px;
+      font-size:2rem;
+    }
+
+    .intro p{
+      margin:0;
+      font-size:1.25rem;
+      font-weight:bold;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:18px;
+    }
+
+    @media(max-width:900px){
+      .grid{grid-template-columns:repeat(2, minmax(0,1fr));}
+    }
+
+    @media(max-width:620px){
+      body{padding:14px;}
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff4d0,#ecd29b);
+      border:2px solid var(--gold);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 28px var(--shadow);
+    }
+
+    .wide{
+      grid-column:1 / -1;
+    }
+
+    .card-header{
+      width:100%;
+      border:0;
+      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+      color:#fff7d7;
+      padding:18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:1.1rem;
+      font-weight:bold;
+      cursor:pointer;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .plato .card-header{background:linear-gradient(135deg,var(--plato),#263c70);}
+    .aristo .card-header{background:linear-gradient(135deg,var(--aristo),#28513a);}
+    .marx .card-header{background:linear-gradient(135deg,var(--marx),#622020);}
+    .niet .card-header{background:linear-gradient(135deg,var(--niet),#5b431c);}
+
+    .card-header:hover{
+      filter:brightness(1.08);
+    }
+
+    .arrow{
+      transition:transform .25s ease;
+      font-size:1.2rem;
+    }
+
+    .card.open .arrow{
+      transform:rotate(180deg);
+    }
+
+    .card-content{
+      display:none;
+      padding:16px;
+    }
+
+    .card.open .card-content{
+      display:block;
+    }
+
+    details{
+      background:rgba(255,255,255,.46);
+      border:1px solid rgba(116,78,31,.25);
+      border-radius:14px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:bold;
+      color:#263c70;
+      font-size:1rem;
+    }
+
+    .text{
+      margin-top:10px;
+      line-height:1.55;
+      font-size:.98rem;
+    }
+
+    .text ul, .text ol{
+      padding-left:22px;
+      margin:8px 0;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#263c70;
+      color:#fff7d7;
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:.82rem;
+      margin:4px 4px 8px 0;
+    }
+
+    .audio-box{
+      border:2px dashed #9a6e2d;
+      background:#fff7dd;
+      border-radius:16px;
+      padding:14px;
+      margin-top:10px;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    .quote{
+      background:#fff7dd;
+      border-left:5px solid var(--gold);
+      padding:12px;
+      border-radius:10px;
+      margin:10px 0;
+      font-style:italic;
+    }
+
+    .footer{
+      text-align:center;
+      color:#f5dfac;
+      margin:28px 0 8px;
+      font-size:.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="library">
+
+    <section class="hero">
+      <div class="hero-box">
+        <h1>📚 Biblioteca Ubertas</h1>
+        <p class="subtitle">Empieza la diversión</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>🔵 Libro de los Filósofos</h2>
+      <p>✨ Elige un pensador, escucha su voz y entra en la batalla de ideas.</p>
+    </section>
+
+    <section class="grid">
+
+      <!-- BATALLA DE FILOSOFOS -->
+      <article class="card wide">
+        <button class="card-header">
+          <span>⚔️ Batalla de Filósofos</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Actividad estrella</span><span class="tag">Debate</span><span class="tag">Juego de rol</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Elegid una pregunta de debate.</li>
+                <li>Cada jugador escoge o recibe un filósofo.</li>
+                <li>Cada jugador lee su tarjeta y escucha su audio.</li>
+                <li>Durante el debate no se defiende la opinión personal.</li>
+                <li>Cada persona debe hablar como si fuera su filósofo.</li>
+                <li>Al final se vota quién ha representado mejor a su pensador.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preguntas de debate</summary>
+            <div class="text">
+              <ul>
+                <li>¿TikTok nos hace más libres o más manipulables?</li>
+                <li>¿La belleza es natural o nos la enseña la sociedad?</li>
+                <li>¿El talento importa más que el esfuerzo?</li>
+                <li>¿Es mejor ganar o disfrutar?</li>
+                <li>¿Los influencers son buenos modelos?</li>
+                <li>¿La felicidad depende de tener éxito?</li>
+                <li>¿Debemos seguir al grupo o pensar por nosotros mismos?</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Reglas de la batalla</summary>
+            <div class="text">
+              <ul>
+                <li>No puedes decir: “yo pienso”. Debes decir: “desde mi filósofo...”</li>
+                <li>Debes usar al menos una frase de tu tarjeta.</li>
+                <li>Debes poner un ejemplo actual.</li>
+                <li>Se puede discrepar, pero sin atacar.</li>
+                <li>Gana quien mejor interpreta, no quien más grita.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Sistema de puntuación opcional</summary>
+            <div class="text">
+              <ul>
+                <li>1 punto: usa ideas del filósofo.</li>
+                <li>1 punto: pone un ejemplo actual.</li>
+                <li>1 punto: escucha y responde a otro filósofo.</li>
+                <li>1 punto: se mantiene en el personaje.</li>
+                <li>1 punto: argumenta con claridad.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- PLATON -->
+      <article class="card plato">
+        <button class="card-header">
+          <span>🟦 Platón</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Apariencias</span><span class="tag">Verdad</span>
+
+          <details>
+            <summary>¿Quién era?</summary>
+            <div class="text">
+              Platón fue un filósofo griego. Pensaba que muchas personas se quedan atrapadas en las apariencias y confunden lo que ven con la verdad.
+            </div>
+          </details>
+
+          <details>
+            <summary>Ideas principales</summary>
+            <div class="text">
+              <ul>
+                <li><strong>Las apariencias engañan:</strong> lo que vemos no siempre es la realidad completa.</li>
+                <li><strong>Hay que buscar la verdad:</strong> no debemos quedarnos con la primera impresión.</li>
+                <li><strong>La belleza verdadera es profunda:</strong> no se reduce solo al cuerpo o a la imagen.</li>
+                <li><strong>La educación libera:</strong> pensar nos ayuda a salir de la confusión.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Frases para debatir</summary>
+            <div class="text">
+              <ul>
+                <li>“No todo lo que vemos es verdad.”</li>
+                <li>“Las redes pueden mostrar sombras, no realidades completas.”</li>
+                <li>“Hay que buscar la verdad detrás de la imagen.”</li>
+                <li>“La belleza no puede depender solo de una apariencia.”</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplos actuales</summary>
+            <div class="text">
+              <ul>
+                <li>Filtros de Instagram.</li>
+                <li>Vídeos editados de TikTok.</li>
+                <li>Publicidad que vende vidas perfectas.</li>
+                <li>Compararse con imágenes irreales.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎧 Escuchar a Platón</summary>
+            <div class="text">
+              <div class="audio-box">AQUÍ INSERTAR AUDIO DE PLATÓN</div>
+              <p>Duración recomendada: 1-2 minutos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎭 Conviértete en Platón</summary>
+            <div class="text">
+              <p>Tu misión es sospechar de las apariencias. Pregunta siempre: ¿esto es verdad o solo parece verdad?</p>
+              <div class="quote">“Quizá estáis mirando una sombra y creyendo que es la realidad.”</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ARISTOTELES -->
+      <article class="card aristo">
+        <button class="card-header">
+          <span>🟩 Aristóteles</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Hábitos</span><span class="tag">Equilibrio</span>
+
+          <details>
+            <summary>¿Quién era?</summary>
+            <div class="text">
+              Aristóteles fue discípulo de Platón, pero miraba más la realidad concreta. Creía que las personas se construyen mediante sus hábitos.
+            </div>
+          </details>
+
+          <details>
+            <summary>Ideas principales</summary>
+            <div class="text">
+              <ul>
+                <li><strong>Somos lo que hacemos repetidamente:</strong> los hábitos forman el carácter.</li>
+                <li><strong>La excelencia se entrena:</strong> mejorar exige práctica.</li>
+                <li><strong>El equilibrio importa:</strong> ni exceso ni defecto.</li>
+                <li><strong>La felicidad es desarrollar lo mejor de uno mismo:</strong> no solo placer inmediato.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Frases para debatir</summary>
+            <div class="text">
+              <ul>
+                <li>“La excelencia se construye con hábitos.”</li>
+                <li>“No basta con desear algo; hay que practicarlo.”</li>
+                <li>“El equilibrio suele ser más sabio que el extremo.”</li>
+                <li>“La felicidad requiere desarrollar el carácter.”</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplos actuales</summary>
+            <div class="text">
+              <ul>
+                <li>Entrenar fútbol cada semana.</li>
+                <li>Estudiar un poco todos los días.</li>
+                <li>Aprender inglés con constancia.</li>
+                <li>Equilibrar móvil, deporte, familia y descanso.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎧 Escuchar a Aristóteles</summary>
+            <div class="text">
+              <div class="audio-box">AQUÍ INSERTAR AUDIO DE ARISTÓTELES</div>
+              <p>Duración recomendada: 1-2 minutos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎭 Conviértete en Aristóteles</summary>
+            <div class="text">
+              <p>Tu misión es defender el hábito, el esfuerzo y el equilibrio.</p>
+              <div class="quote">“No te conviertes en alguien grande por un deseo, sino por lo que repites cada día.”</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- MARX -->
+      <article class="card marx">
+        <button class="card-header">
+          <span>🟥 Marx</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Sociedad</span><span class="tag">Influencia</span>
+
+          <details>
+            <summary>¿Quién era?</summary>
+            <div class="text">
+              Karl Marx fue un filósofo y economista que analizó cómo la sociedad, el dinero y las condiciones materiales influyen en nuestras ideas y deseos.
+            </div>
+          </details>
+
+          <details>
+            <summary>Ideas principales</summary>
+            <div class="text">
+              <ul>
+                <li><strong>La sociedad influye en nuestras ideas:</strong> no elegimos de forma totalmente aislada.</li>
+                <li><strong>El mercado crea deseos:</strong> la publicidad puede enseñarnos qué querer.</li>
+                <li><strong>Los gustos cambian con la época:</strong> lo que se considera bello o valioso depende del contexto.</li>
+                <li><strong>Hay que mirar quién se beneficia:</strong> detrás de muchas modas hay intereses económicos.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Frases para debatir</summary>
+            <div class="text">
+              <ul>
+                <li>“Nuestros gustos no son tan libres como creemos.”</li>
+                <li>“La sociedad nos enseña qué desear.”</li>
+                <li>“La publicidad no solo vende objetos; vende formas de vida.”</li>
+                <li>“Preguntad siempre: ¿quién gana dinero con esto?”</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplos actuales</summary>
+            <div class="text">
+              <ul>
+                <li>Influencers promocionando productos.</li>
+                <li>Moda fitness en redes sociales.</li>
+                <li>Marcas que dan estatus.</li>
+                <li>Consumir para parecer exitoso.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎧 Escuchar a Marx</summary>
+            <div class="text">
+              <div class="audio-box">AQUÍ INSERTAR AUDIO DE MARX</div>
+              <p>Duración recomendada: 1-2 minutos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎭 Conviértete en Marx</summary>
+            <div class="text">
+              <p>Tu misión es detectar la influencia social y económica detrás de las decisiones.</p>
+              <div class="quote">“Creéis que elegís libremente, pero quizá alguien os ha enseñado qué desear.”</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- NIETZSCHE -->
+      <article class="card niet">
+        <button class="card-header">
+          <span>🟨 Nietzsche</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Superación</span><span class="tag">Individualidad</span>
+
+          <details>
+            <summary>¿Quién era?</summary>
+            <div class="text">
+              Nietzsche fue un filósofo muy crítico con las normas sociales. Defendía la superación personal, la fuerza interior y la capacidad de crear los propios valores.
+            </div>
+          </details>
+
+          <details>
+            <summary>Ideas principales</summary>
+            <div class="text">
+              <ul>
+                <li><strong>No seguir al rebaño:</strong> no hay que vivir copiando a los demás.</li>
+                <li><strong>Superarse:</strong> la vida exige fuerza, creación y valentía.</li>
+                <li><strong>Crear valores propios:</strong> no aceptar ideas solo porque sean populares.</li>
+                <li><strong>Convertirse en quien uno es:</strong> desarrollar la propia potencia.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Frases para debatir</summary>
+            <div class="text">
+              <ul>
+                <li>“No sigas al rebaño.”</li>
+                <li>“Atrévete a ser diferente.”</li>
+                <li>“La vida exige superación.”</li>
+                <li>“No aceptes una norma solo porque todos la aceptan.”</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ejemplos actuales</summary>
+            <div class="text">
+              <ul>
+                <li>No imitar tendencias por presión social.</li>
+                <li>Entrenar aunque otros se rían.</li>
+                <li>Crear un proyecto propio.</li>
+                <li>Elegir un camino diferente al grupo.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎧 Escuchar a Nietzsche</summary>
+            <div class="text">
+              <div class="audio-box">AQUÍ INSERTAR AUDIO DE NIETZSCHE</div>
+              <p>Duración recomendada: 1-2 minutos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>🎭 Conviértete en Nietzsche</summary>
+            <div class="text">
+              <p>Tu misión es defender la valentía, la autenticidad y la superación.</p>
+              <div class="quote">“No naciste para copiar al grupo. Naciste para crear tu propio camino.”</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="footer">📚 Biblioteca Ubertas · Libro de los Filósofos</p>
+
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      const btn = card.querySelector(".card-header");
+      btn.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>
